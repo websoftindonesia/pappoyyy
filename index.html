@@ -13,8 +13,9 @@ body{font-family:'Fredoka',system-ui,sans-serif;background:var(--bg);color:var(-
 background-image:radial-gradient(circle at 10% 10%,#ffe3ee 0,transparent 40%),radial-gradient(circle at 90% 80%,#dcf7ea 0,transparent 40%)}
 #loader{position:fixed;inset:0;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:18px;z-index:99;transition:opacity .6s,visibility .6s}
 #loader.hide{opacity:0;visibility:hidden}
-#loader h1{font-size:clamp(2rem,9vw,3.6rem);color:var(--pink);letter-spacing:1px;overflow:hidden;white-space:nowrap;border-right:4px solid var(--pink);width:0;animation:type 1.8s steps(16) .3s forwards,blink .7s infinite}
-@keyframes type{to{width:16ch}}@keyframes blink{50%{border-color:transparent}}
+#loader{padding:0 16px;text-align:center}
+#loader h1{font-size:clamp(1.7rem,8.5vw,3.4rem);color:var(--pink);letter-spacing:.5px;white-space:nowrap;text-align:center;padding-bottom:.15em;clip-path:inset(0 100% 0 0);animation:type 1.8s steps(16) .3s forwards}
+@keyframes type{to{clip-path:inset(0 0 0 0)}}
 .pets{display:flex;gap:14px;align-items:flex-end}
 .pets svg{width:90px;animation:hop 1s ease-in-out infinite}.pets svg:last-child{animation-delay:.25s}
 @keyframes hop{50%{transform:translateY(-18px) rotate(-4deg)}}
@@ -52,7 +53,18 @@ button:disabled{opacity:.5}
 #done{display:none;text-align:center;background:var(--card);border-radius:var(--r);padding:36px 20px}
 #done .pets{justify-content:center}#done .pets svg{width:100px}
 #msg{margin-top:12px;font-size:.9rem;color:#c0392b;text-align:center}
-@media(max-width:480px){.nav button{flex:1;padding:12px 10px}}
+html,body{overflow-x:hidden}
+input,textarea,select{font-size:16px}
+.step,.proj,.file{min-width:0}
+label,.hint,.file small,.file .names{overflow-wrap:anywhere}
+input[type=file]{width:100%;max-width:100%;font-size:.85rem}
+footer{text-align:center;padding:24px 16px calc(28px + env(safe-area-inset-bottom));border-top:2px dashed var(--line);margin-top:10px}
+.soc{display:flex;justify-content:center;gap:12px;margin-bottom:12px}
+.soc a{width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;color:var(--ink);transition:.2s}
+.soc a:hover{background:var(--pink);color:#fff;border-color:var(--pink);transform:translateY(-3px)}
+.soc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+footer p{color:var(--mut);font-size:.85rem}
+@media(max-width:480px){.nav button{flex:1;padding:12px 10px}.proj{padding:4px 12px 14px}.chk label{font-size:.85rem;padding:7px 10px}.step h3{font-size:1.15rem}.pets svg{width:72px}}
 </style>
 </head>
 <body>
@@ -75,6 +87,17 @@ button:disabled{opacity:.5}
 <div id="msg"></div>
 <div id="done"><div class="pets" id="dp"></div><h2 style="margin-top:12px">Terima kasih! 🎉</h2><p style="color:var(--mut);margin-top:6px">Jawabanmu sudah terkirim ke database.</p></div>
 </main>
+<footer>
+<div class="soc">
+<a href="https://www.instagram.com/wazrynn/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+<a href="https://www.tiktok.com/@wazrynn_" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+<a href="https://www.linkedin.com/in/muhammad-fawwaz-rayyan-khalish-982b3832b/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M6 9v10M6 5.5v.01M11 19V9m0 4a4 4 0 0 1 8 0v6"/></svg></a>
+<a href="https://wa.me/6285719562762" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M3 21l1.65-4.9A9 9 0 1 1 8 19.4L3 21z"/><path d="M9 10c.5 2 2.5 4 5 5l1.5-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg></a>
+<a href="https://github.com/websoftindonesia" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+</div>
+<p>© <span id="yr"></span> · Develop by @Muhammad Fawwaz 🐰🐱</p>
+</footer>
+
 
 <script>
 // ====== GANTI dengan URL Web App Google Apps Script kamu ======
@@ -86,6 +109,7 @@ const cat=`<svg viewBox="0 0 100 100"><path d="M16 42L20 8L44 24ZM84 42L80 8L56 
 ['lp','hp','dp'].forEach(i=>document.getElementById(i).innerHTML=rabbit+cat);
 setTimeout(()=>document.getElementById('loader').classList.add('hide'),3200);
 
+document.getElementById('yr').textContent=new Date().getFullYear();
 const T='text',A='area',U='url';
 const S=[
 {n:'Identitas & Branding',e:'🐰',f:[
