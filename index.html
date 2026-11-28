@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pappoyyy🐈❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6ef;--card:#fff;--ink:#3b2f3a;--mut:#8a7a86;--pink:#ff8fb1;--mint:#8fe0c1;--sun:#ffd68a;--line:#f1dfe0;--r:20px}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Fredoka',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;
+background-image:radial-gradient(circle at 10% 10%,#ffe3ee 0,transparent 40%),radial-gradient(circle at 90% 80%,#dcf7ea 0,transparent 40%)}
+#loader{position:fixed;inset:0;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:18px;z-index:99;transition:opacity .6s,visibility .6s}
+#loader.hide{opacity:0;visibility:hidden}
+#loader h1{font-size:clamp(2rem,9vw,3.6rem);color:var(--pink);letter-spacing:1px;overflow:hidden;white-space:nowrap;border-right:4px solid var(--pink);width:0;animation:type 1.8s steps(16) .3s forwards,blink .7s infinite}
+@keyframes type{to{width:16ch}}@keyframes blink{50%{border-color:transparent}}
+.pets{display:flex;gap:14px;align-items:flex-end}
+.pets svg{width:90px;animation:hop 1s ease-in-out infinite}.pets svg:last-child{animation-delay:.25s}
+@keyframes hop{50%{transform:translateY(-18px) rotate(-4deg)}}
+header{text-align:center;padding:28px 16px 8px}
+header .pets svg{width:64px}header .pets{justify-content:center}
+header h2{font-size:clamp(1.4rem,5vw,2.1rem);margin-top:8px}
+header p{color:var(--mut);max-width:560px;margin:6px auto 0;font-size:.95rem}
+main{max-width:760px;margin:0 auto;padding:12px 14px 60px}
+.prog{display:flex;gap:6px;margin:14px 0}
+.prog i{flex:1;height:10px;border-radius:9px;background:var(--line);transition:.3s}
+.prog i.on{background:linear-gradient(90deg,var(--pink),var(--sun))}
+.stepname{color:var(--mut);font-size:.85rem;text-align:right}
+.step{display:none;background:var(--card);border-radius:var(--r);padding:clamp(16px,4vw,28px);box-shadow:0 8px 30px #e9b9c633;animation:in .4s}
+.step.on{display:block}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.step h3{font-size:1.3rem;margin-bottom:14px;display:flex;gap:8px;align-items:center}
+label{display:block;font-weight:500;margin:16px 0 6px;font-size:.95rem}
+.hint{color:var(--mut);font-weight:400;font-size:.82rem}
+input[type=text],input[type=url],textarea,select{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:14px;font:inherit;color:inherit;background:#fffdfc;transition:.2s}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 4px #ff8fb133}
+.chk{display:flex;flex-wrap:wrap;gap:8px}
+.chk label{margin:0;display:flex;gap:6px;align-items:center;padding:8px 12px;border:2px solid var(--line);border-radius:30px;cursor:pointer;font-weight:400}
+.chk label:has(input:checked){background:#ffe3ee;border-color:var(--pink)}
+.proj{border:2px dashed var(--line);border-radius:var(--r);padding:6px 16px 16px;margin:14px 0;background:#fffaf7}
+.proj h4{margin-top:12px;color:var(--pink)}
+.file{border:2px dashed var(--mint);border-radius:16px;padding:12px;background:#f4fdf9}
+.file small{display:block;color:var(--mut);font-size:.8rem;margin-bottom:6px}
+.file .names{font-size:.8rem;color:#3a9d79;margin-top:4px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+button{font:inherit;font-weight:500;border:0;border-radius:30px;padding:12px 26px;cursor:pointer;transition:.2s}
+.pri{background:var(--pink);color:#fff;box-shadow:0 4px 0 #e0688f}.pri:active{transform:translateY(3px);box-shadow:none}
+.sec{background:#fff;border:2px solid var(--line);color:var(--ink)}
+.add{background:var(--sun);margin-top:4px}
+button:disabled{opacity:.5}
+#done{display:none;text-align:center;background:var(--card);border-radius:var(--r);padding:36px 20px}
+#done .pets{justify-content:center}#done .pets svg{width:100px}
+#msg{margin-top:12px;font-size:.9rem;color:#c0392b;text-align:center}
+@media(max-width:480px){.nav button{flex:1;padding:12px 10px}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="pets" id="lp"></div><h1>welcome pappoyyy</h1></div>
+
+<header>
+<div class="pets" id="hp"></div>
+<h2>Kuesioner Web Portofolio UI/UX &amp; Graphic Design</h2>
+<p>Isi bagian demi bagian ya. Jawabanmu tersimpan otomatis ke Google Spreadsheet.</p>
+</header>
+
+<main>
+<div class="prog" id="prog"></div>
+<div class="stepname" id="sname"></div>
+<form id="f" onsubmit="return false"></form>
+<div class="nav" id="nav">
+<button class="sec" id="back">← Kembali</button>
+<button class="pri" id="next">Lanjut →</button>
+</div>
+<div id="msg"></div>
+<div id="done"><div class="pets" id="dp"></div><h2 style="margin-top:12px">Terima kasih! 🎉</h2><p style="color:var(--mut);margin-top:6px">Jawabanmu sudah terkirim ke database.</p></div>
+</main>
+
+<script>
+// ====== GANTI dengan URL Web App Google Apps Script kamu ======
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx878-jdKht_RZd5cpIZArQqJZhUl7CXCWn7bIHgYhp33qhhTh3D0GuZPXtQ5_L8STybA/exec";
+// ==============================================================
+
+const rabbit=`<svg viewBox="0 0 100 110"><ellipse cx="34" cy="26" rx="10" ry="26" fill="#fff" stroke="#3b2f3a" stroke-width="3"/><ellipse cx="34" cy="28" rx="4.5" ry="17" fill="#ffc4d6"/><ellipse cx="66" cy="26" rx="10" ry="26" fill="#fff" stroke="#3b2f3a" stroke-width="3" transform="rotate(8 66 26)"/><ellipse cx="66" cy="28" rx="4.5" ry="17" fill="#ffc4d6" transform="rotate(8 66 26)"/><circle cx="50" cy="72" r="32" fill="#fff" stroke="#3b2f3a" stroke-width="3"/><circle cx="38" cy="68" r="4" fill="#3b2f3a"/><circle cx="62" cy="68" r="4" fill="#3b2f3a"/><circle cx="29" cy="78" r="6" fill="#ffc4d6" opacity=".7"/><circle cx="71" cy="78" r="6" fill="#ffc4d6" opacity=".7"/><path d="M45 78q5 5 10 0M50 74v4" stroke="#3b2f3a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+const cat=`<svg viewBox="0 0 100 100"><path d="M16 42L20 8L44 24ZM84 42L80 8L56 24Z" fill="#ffd68a" stroke="#3b2f3a" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="60" r="35" fill="#ffd68a" stroke="#3b2f3a" stroke-width="3"/><path d="M42 26q8-6 16 0M50 24v10" stroke="#e0a64a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="37" cy="58" r="4" fill="#3b2f3a"/><circle cx="63" cy="58" r="4" fill="#3b2f3a"/><circle cx="28" cy="70" r="6" fill="#ff8fb1" opacity=".6"/><circle cx="72" cy="70" r="6" fill="#ff8fb1" opacity=".6"/><path d="M46 68q4 5 8 0M50 66v3" stroke="#3b2f3a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 62h14M14 70l14-3M86 62H72M86 70l-14-3" stroke="#3b2f3a" stroke-width="2" stroke-linecap="round"/></svg>`;
+['lp','hp','dp'].forEach(i=>document.getElementById(i).innerHTML=rabbit+cat);
+setTimeout(()=>document.getElementById('loader').classList.add('hide'),3200);
+
+const T='text',A='area',U='url';
+const S=[
+{n:'Identitas & Branding',e:'🐰',f:[
+['a1','Nama lengkap & nama panggung/brand untuk domain dan header web',T],
+['a2','Satu kalimat tagline/headline spesialisasi utamamu',T],
+['a3','Tujuan utama web portofolio ini',['Cari kerja full-time','Cari klien freelance','Arsip karya'],'sel'],
+['a4','Target audiens utama',['HRD/Recruiter teknologi','Founder UMKM/Startup','Art Director agensi kreatif'],'sel'],
+['a5','Preferensi gaya visual <span class=hint>(sertakan 2–3 link referensi)</span>',A],
+['a6','Aset identitas yang sudah dimiliki <span class=hint>(logo, palet hex, font, foto profil)</span>',A]]},
+{n:'Studi Kasus UI/UX',e:'🐱',proj:1,f:[
+['t','Judul proyek, jenis produk & peranmu <span class=hint>(Solo / Lead / Tim)</span>',T],
+['bg','Latar belakang & masalah pengguna/bisnis',A],
+['pr','Proses desain <span class=hint>(riset, persona, wireframe, design system, usability test)</span>',A],
+['sl','Solusi utama / fitur paling krusial',A],
+['im','Hasil / dampak <span class=hint>(metrik atau feedback)</span>',A],
+['as','Link Figma / prototype / live website',U]]},
+{n:'Graphic Design',e:'🎨',f:[
+['c1','Kategori karya yang ingin ditonjolkan',['Brand Identity/Logo','Packaging','Social Media','Ilustrasi','Tipografi','Print/Editorial'],'chk'],
+['c2','Daftar 6–12 karya terbaik <span class=hint>(judul, klien/proyek, tahun, 1–2 kalimat brief)</span>',A],
+['c3','Link folder aset resolusi tinggi (Google Drive)',U]]},
+{n:'Profil & Teknis',e:'🐾',f:[
+['d1','Biografi singkat (2–3 paragraf)',A],
+['d2','Tools & keahlian <span class=hint>(urut dari paling dikuasai)</span>',A],
+['d3','Pengalaman kerja / pendidikan / penghargaan',A],
+['d4','Testimoni (opsional) <span class=hint>(kutipan, nama, jabatan)</span>',A],
+['d5','Kontak & sosmed <span class=hint>(email, WhatsApp, LinkedIn, Behance, Dribbble, IG)</span>',A],
+['d6','Sudah punya domain? Perlu CMS (Sanity/Strapi/Notion API)?',A]]},
+{n:'Upload Aset',e:'📸',f:[
+['u_profile','Foto Profil Utama','1–2 foto • JPG/PNG/WebP • min 1000×1000 px','file'],
+['u_logo','Logo Personal (warna + monokrom)','SVG / PNG transparan • lebar min 500 px','file'],
+['u_favicon','Favicon','Persegi 512×512 px • PNG/SVG','file'],
+['u_thumb','Thumbnail Proyek UI/UX','16:9 atau 4:3 • lebar min 1600 px','file'],
+['u_process','Dokumentasi Proses Desain','2–4 gambar • lebar min 1200 px','file'],
+['u_ui','Tampilan Final UI','3–6 layar • export Figma 2x • PNG/WebP','file'],
+['u_hero','Gambar Utama Karya Graphic Design','Maks 10–12 karya • min 1500 px','file'],
+['u_detail','Detail / Elemen Pendukung (opsional)','1–3 gambar per proyek','file'],
+['u_motion','Animasi / Motion (opsional)','MP4 tanpa suara 3–10 detik / GIF / WebP • maks 10 MB','file']]}
+];
+const $=id=>document.getElementById(id);
+function fld([id,l,t,k]){
+ if(k==='sel')return `<label>${l}</label><select name="${id}"><option value="">— pilih —</option>${t.map(o=>`<option>${o}</option>`).join('')}</select>`;
+ if(k==='chk')return `<label>${l}</label><div class="chk">${t.map(o=>`<label><input type="checkbox" name="${id}" value="${o}">${o}</label>`).join('')}</div>`;
+ if(k==='file')return `<label>${l}</label><div class="file"><small>${t}</small><input type="file" name="${id}" multiple accept="image/*,video/mp4,.svg"><div class="names"></div></div>`;
+ if(t===A)return `<label>${l}</label><textarea name="${id}"></textarea>`;
+ return `<label>${l}</label><input type="${t===U?'url':'text'}" name="${id}" ${t===U?'placeholder="https://"':''}>`;
+}
+function projHTML(n,s){return `<div class="proj"><h4>Proyek ${n} 🐰</h4>${s.f.map(([i,...r])=>fld([`b${n}_${i}`,...r])).join('')}</div>`}
+const form=$('f');let cur=0,pc=1;
+S.forEach((s,i)=>{
+ const d=document.createElement('section');d.className='step';
+ d.innerHTML=`<h3>${s.e} ${String.fromCharCode(65+i)}. ${s.n}</h3>`+(s.proj?`<div id="pj">${projHTML(1,s)}</div><button type="button" class="add" id="addp">+ Tambah proyek (maks 4)</button>`:s.f.map(fld).join(''));
+ form.appendChild(d);
+});
+$('addp').onclick=()=>{if(pc>=4)return;pc++;$('pj').insertAdjacentHTML('beforeend',projHTML(pc,S[1]));if(pc===4)$('addp').style.display='none'};
+$('prog').innerHTML=S.map(()=>'<i></i>').join('');
+form.addEventListener('change',e=>{if(e.target.type==='file')e.target.nextElementSibling.textContent=[...e.target.files].map(f=>'✓ '+f.name).join(', ')});
+function show(){
+ document.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i===cur));
+ document.querySelectorAll('#prog i').forEach((p,i)=>p.classList.toggle('on',i<=cur));
+ $('sname').textContent=`Bagian ${String.fromCharCode(65+cur)} dari ${String.fromCharCode(64+S.length)} — ${S[cur].n}`;
+ $('back').style.visibility=cur?'visible':'hidden';
+ $('next').textContent=cur===S.length-1?'Kirim 🐾':'Lanjut →';
+ scrollTo({top:0,behavior:'smooth'});
+}
+$('back').onclick=()=>{cur--;show()};
+$('next').onclick=()=>{cur<S.length-1?(cur++,show()):submit()};
+show();
+
+const b64=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result.split(',')[1]);x.readAsDataURL(f)});
+async function submit(){
+ const btn=$('next'),msg=$('msg');msg.textContent='';btn.disabled=true;btn.textContent='Mengirim… 🐇';
+ const data={},files=[];
+ for(const el of form.elements){
+  if(!el.name)continue;
+  if(el.type==='file'){for(const f of el.files)files.push({field:el.name,name:f.name,type:f.type||'application/octet-stream',data:await b64(f)});}
+  else if(el.type==='checkbox'){if(el.checked)data[el.name]=(data[el.name]?data[el.name]+', ':'')+el.value}
+  else data[el.name]=el.value;
+ }
+ data.jumlah_file=files.length;
+ try{
+  if(!SCRIPT_URL){
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='jawaban-kuesioner.json';a.click();
+   msg.style.color='#3a9d79';msg.textContent='SCRIPT_URL belum diisi, jadi jawaban diunduh sebagai JSON (demo).';
+  }else{
+   await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({data,files})});
+  }
+  form.style.display=$('nav').style.display='none';$('done').style.display='block';scrollTo({top:0,behavior:'smooth'});
+ }catch(e){msg.style.color='#c0392b';msg.textContent='Gagal mengirim, coba lagi ya.';btn.disabled=false;btn.textContent='Kirim 🐾'}
+}
+</script>
+</body>
+</html>
